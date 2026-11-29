@@ -6,29 +6,124 @@
 <title>自测AVI刷题</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
-body{max-width:700px;margin:20px auto;padding:0 15px;background:#f5f7fa}
+body{max-width:720px;margin:20px auto;padding:0 15px;background:#f5f7fa}
 .box{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #00000010}
 .question-title{font-size:18px;font-weight:500;margin-bottom:12px}
 .opt{display:block;padding:10px 14px;border:1px solid #ddd;border-radius:8px;margin:8px 0;cursor:pointer}
 .opt.active{border-color:#2563eb;background:#eff6ff}
-/*选项内图片样式，适配手机，不会撑爆页面*/
 .opt-img{max-width:120px;max-height:100px;margin-top:6px;border:1px solid #eee;border-radius:4px}
 .btn{padding:12px 24px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-size:16px;cursor:pointer;margin:8px 4px}
-.wrong{border-left:4px solid #ef4444;padding:12px;border-radius:8px;margin:8px 0;background:#fff}
-.right{border-left:4px solid #22c55e}
+.btn-warning{background:#f59e0b}
 .analysis{margin-top:10px;color:#666;font-size:14px}
 #startBox,#resultBox{text-align:center;padding:40px 20px}
 .tip-text{font-size:20px;font-weight:bold;margin:12px 0}
 .tip-fail{color:#ef4444}
 .tip-pass{color:#22c55e}
+#startBox{
+  margin-top:40px;
+  background: linear-gradient(135deg,#2563eb,#3b82f6);
+  color:#ffffff;
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(37,99,235,0.25);
+}
+#startBox h2{
+  font-size:28px;
+  margin-bottom:16px;
+}
+.start-desc{
+  font-size:16px;
+  opacity:0.92;
+  line-height:1.7;
+  margin-bottom:16px;
+}
+.start-note{
+  font-size:14px;
+  opacity:0.8;
+  margin-bottom:24px;
+}
+.btn-start{
+  width:85%;
+  max-width:260px;
+  padding:14px 20px;
+  font-size:18px;
+  font-weight:500;
+  background:#ffffff;
+  color:#2563eb;
+  border-radius:10px;
+  transition: all 0.22s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+.btn-start:hover{
+  transform: translateY(-2px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+.btn-start:active{
+  transform: translateY(1px);
+}
+/*题型选择区域*/
+.type-select-wrap{
+  background:rgba(255,255,255,0.18);
+  border-radius:12px;
+  padding:18px 14px;
+  margin-bottom:24px;
+}
+.type-select-wrap h4{
+  margin-bottom:12px;font-size:16px;
+}
+.type-item{
+  display:inline-block;
+  margin:4px 8px;
+  font-size:15px;
+}
+.wrong-summary{
+  margin-top:20px;padding:16px;background:#fff2f2;border:1px solid #ffcccc;border-radius:10px;text-align:left;
+}
+.wrong-summary h4{
+  color:#d93025;margin-bottom:8px;
+}
+.wrong-item{
+  font-size:14px;padding:6px 0;border-bottom:1px dashed #ffd2d2;
+  line-height:1.6;
+}
+.ans-user{color:#d93025;font-weight:500}
+.ans-right{color:#229933;font-weight:500}
+.btn-small{padding:6px 12px;font-size:13px;border-radius:6px;background:#2563eb;color:#fff;border:none;cursor:pointer;margin-top:6px}
+.btn-small:hover{background:#1d4fc4}
+#detailBox{display:none;text-align:left}
+.detail-title{font-size:17px;font-weight:600;margin-bottom:14px;line-height:1.6}
+.detail-opt{display:block;padding:10px 14px;border:1px solid #ddd;border-radius:8px;margin:8px 0;font-size:15px}
+.detail-opt.correct{border-color:#22c55e;background:#f0fdf4}
+.detail-opt.wrong{border-color:#ef4444;background:#fef2f2}
+.detail-opt img{max-width:120px;max-height:100px;margin-top:6px;border:1px solid #eee;border-radius:4px}
+.detail-ans{margin-top:14px;padding:12px;border-radius:10px;background:#f0f4ff;font-size:14px;line-height:1.7}
+.detail-analysis{margin-top:10px;color:#666;font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
 <div id="startBox" class="box">
-  <h2>FQC AVI刷题</h2>
-  <p style="margin:16px 0">开始刷题，祝你答的全会，蒙的全对</p>
-  <br><br>
-  <button class="btn" onclick="startExam()">开始刷题</button>
+  <h2>AVI 岗位刷题考核</h2>
+  <div class="start-desc">
+    选择题型开始刷题<br>
+    总分100分，系统动态计算每题分值，得分≥90分合格
+  </div>
+  <div class="type-select-wrap">
+    <h4>请选择刷题题型（可多选）</h4>
+    <label class="type-item">
+      <input type="checkbox" value="choice"> 选择题
+    </label>
+    <label class="type-item">
+      <input type="checkbox" value="judge"> 判断题
+    </label>
+    <label class="type-item">
+      <input type="checkbox" value="fill"> 填空题
+    </label>
+    <label class="type-item">
+      <input type="checkbox" value="essay"> 简答题
+    </label>
+  </div>
+  <div class="start-note">💡 祝你答的全会，蒙的全对</div>
+  <br>
+  <button class="btn btn-start" onclick="startExam()">🚀 开始刷题</button>
 </div>
 <div id="examBox" style="display:none">
   <div class="box">
@@ -45,8 +140,20 @@ body{max-width:700px;margin:20px auto;padding:0 15px;background:#f5f7fa}
   <h2>答题结果</h2>
   <p id="scoreText"></p>
   <div id="msgTip" class="tip-text"></div>
-  <div id="errorList"></div>
-  <button class="btn" onclick="resetAll()">重新刷题</button>
+  <div id="wrongSummaryBox" class="wrong-summary">
+    <h4>本次做错题目汇总</h4>
+    <div id="wrongListHtml"></div>
+  </div>
+  <div>
+    <button class="btn btn-warning" id="redoWrongBtn" onclick="redoWrong()" style="display:none">🔁 重做本次错题</button>
+    <button class="btn" onclick="resetAll()">重新刷题</button>
+  </div>
+</div>
+<div id="detailBox" class="box">
+  <div id="detailContent"></div>
+  <div style="text-align:center;margin-top:18px">
+    <button class="btn" onclick="backToResult()">← 返回答题结果</button>
+  </div>
 </div>
 <script>
 // ==========题库==========
@@ -80,7 +187,7 @@ const questions = [
     {text:"A",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb31cbe26d1.webp"},
     {text:"B",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb328b1bda5.webp"},
     {text:"C",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb33523fa51.webp"},
-    {text:"以上都可以"}
+    {text:"",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb33523fa51.webp"}
   ],
   ans:"B",
   analysis:"B为急停开关，紧急情况按下"
@@ -94,7 +201,7 @@ const questions = [
   title:"以下哪个图标是辰岭AVI的复判软件图标？（单选题）",
   type:"single",
   opts:[
-    {text:"",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb369f66097.webp"},
+    {text:"",img:"https://picui.ogmua.cn/s1/2026/11/15/6af9b547adb51.webp"},
     {text:"",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb36b771a08.webp"},
     {text:"",img:"https://picui.ogmua.cn/s1/2026/11/03/6ae9ddb160a81.webp"},
     {text:"",img:"https://picui.ogmua.cn/s1/2026/11/04/6aeb2cfae2e1e.webp"}
@@ -130,12 +237,514 @@ const questions = [
 {id:29,title:"以下不良缺陷AVI不能检测的是？（多选题）",type:"multi",opts:["柔板脱层","漏弯折","柔板漏铜","柔板损坏",],ans:"AB",analysis:"正确答案为AB"},
 {id:30,title:"百世威AVI调取程序后，以下操作需要点击的是？（多选题）",type:"multi",opts:["在线编辑","在线模式","生成路径","终端连接",],ans:"BCD",analysis:"正确答案为BCD"},
 {id:31,title:"以下哪些会引起真空报警,导致盘子无法吸取（多选题）",type:"multi",opts:["吸附位置tray盘损坏","吸附位置镂空","吸嘴未安装好","tray盘未到感应位置",],ans:"ABCD",analysis:"正确答案为ABCD"},
-
+{id:32,title:"检测机检测完成后，什么原因导致放盖盘有误差（多选题）",type:"multi",opts:["盖盘上料不到位吸盘偏移","Y轴盖盘放置位置设置偏移","X轴盖盘放置位置设置偏移","Z轴盖盘放置位置设置偏移",],ans:"AB",analysis:"正确答案为AB"},
+{id:33,title:"已下哪个工位会卡AVI的测试结果（单选题）",type:"single",opts:["AVI-FQC","FQC20","FQC10","ET",],ans:"C",analysis:"正确答案为FQC10"},
+{id:34,title:"每班开班测试样品板不过时，以下做法正确的是（多选题）",type:"multi",opts:["样品板测试前需要将样品板按照编号，依次按顺序排列好放在盘子内。","样品板测试前将样品翘起的产品抹平，防止检测时应板子翘起检测不过。","样品板检测前清点样片的数量是否和标签数量一致，防止样品板丢失。","样品板检测后先初步分析检测不过的原因，在次检测不过时，通知技术员到现场处理",],ans:"ABCD",analysis:"正确答案为ABCD"},
+{id:35,title:"AVI复判站人员发现数据不上传时应怎么做?（多选题）",type:"multi",opts:["暂时先不用处理，等到生产结束后，将没有数据的板子重新过AVI检测。","百世威AVI确认Mes登录软件的选项填写是否正确","确认Mes网络是否正常连通。","一边生产一边反馈给技术员处理。",],ans:"BC",analysis:"正确答案为BC"},
+{id:36,title:"正常开机时，优先确认:（单选题）",type:"single",opts:["确认插座是否通电，确认急停按钮松开","确认机台上盖、内部是否存有异物","将机器前方电源开关顺时针转动至“ON”","开启电脑主机电源",],ans:"B",analysis:"正确答案为B,确认机台上盖、内部是否存有异物"},
+{id:37,title:"PSA气泡:PSA气泡面积<(    )，气泡宽度<30%，PSA边缘不允许有气泡（单选题）",type:"single",opts:[" 1%","5%","10%","不允许",],ans:"B",analysis:"正确答案为B,5%"},
+{id:38,title:"以下不良机台无法检出的有?（多选题）",type:"multi",opts:["漏点胶","TSA胶跟起","柔板脱开","钢片变形",],ans:"BCD",analysis:"正确答案为BCD"},
+{id:39,title:"接地接地层上压伤只要满足以下要求，就可以接收（多选题）",type:"multi",opts:["没有露铜露镍","面积<=10%","功能，可靠性和装配不影响","反面不突起和由于工具造成的定点压伤，目视可见拒收",],ans:"ABCD",analysis:"正确答案为ABCD"},
+{id:40,title:"冲床工位可能会造成的不良缺陷有哪些?（多选题）",type:"multi",opts:["毛刺","柔板锡盖金","漏冲","冲切偏移",],ans:"ACD",analysis:"正确答案为ACD"},
+{id:41,title:"金环蚀刻过度，金环蚀刻过度的长度，只要(   )的长度就可以接收（单选题）",type:"single",opts:["不允许","1/2","1/3","1/4",],ans:"C",analysis:"正确答案为C,1/3"},
+{id:42,title:".焊盘锡量不足，OSPpad最少满足(  )焊锡面积。（单选题）",type:"single",opts:["65%","70%","75%","80%"],ans:"A",analysis:"正确答案为A,65%"},
+{id:43,title:"保护膜溢胶最大不可超过（单选题）",type:"single",opts:["8mil","6mil","4mil","2mil"],ans:"C",analysis:"正确答案为C,4mil"},
+{id:44,title:"AVI-FQC工位员工发现有黄膜偏移时，应如何处理:（多选题）",type:"multi",opts:["继续往下做","通知前端ET调试人员","填写不良记录表","反馈领班"],ans:"BCD",analysis:"正确答案为BCD"},
+{id:45,title:"10倍镜头比例为（单选题）",type:"single",opts:["42","62","82","102"],ans:"C",analysis:"正确答案为C,82"},
+{
+id:46,
+title:"生产过程中可以直接将手伸进设备内取出tray盘（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：手不要了？"
+},
+{
+id:47,
+title:"产出压力大，可以直接复判pass，确保达成产出目标。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：也不是不可以，别被逮到，祝你好运"
+},
+{
+id:48,
+title:"作业员不需要确认机器的状态，机器运行时可进行上空tray盘动作。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：麒麟臂也不能这样玩啊"
+},
+{
+id:49,
+title:"AVI机台测试Fail时，复判人员需挑选出不良放置次品tray盘内报废处理。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：不良品分区标红，别混料"
+},
+{
+id:50,
+title:"样品板上传Mes的结果必须是Fail。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：良品你测它干啥玩意"
+},
+{
+id:51,
+title:"AVI设备FQC开班不需要核对WI。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：正确答案为B"
+},
+{
+id:52,
+title:"没有经过培训过的人员是可以上岗作业的。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：没培训他也不会玩啊"
+},
+{
+id:53,
+title:"严禁未戴手指套/手套进行作业。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：试卷就是这样写的"
+},
+{
+id:54,
+title:"发现误判较多，或同一误判反复发生时我们应当自行处理。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：不上报，锅全是你背"
+},
+{
+id:55,
+title:"当发现AVI机台复判站错盘时，复判人员可以不管不问继续生产。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：一会料全干飞了"
+},
+{
+id:56,
+title:"AVI机台不可以2人或者多人同时操作一台机。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：主要是坐不下"
+},
+{
+id:57,
+title:"当发现真实不良连续出现三次时，需要立刻反馈领班处理。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：不上报，锅全是你背"
+},
+{
+id:58,
+title:"机器生产时可以随意打开机台前后门。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：它好好的，你动它干啥"
+},
+{
+id:59,
+title:"机器发生卡板时，立即用手抽出被卡tray盘。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：小心机器干你哦"
+},
+{
+id:60,
+title:"为了可以观察到机台的生产运行状态，机台可以打开安全门，边生产边观察。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：你可以试试看"
+},
+{
+id:61,
+title:"重合度相似的TSA膜，机台无法检出。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：机台太垃圾了，没办法"
+},
+{
+id:62,
+title:"深视AVI发现刷卡器不能使用，可以暂时使用账号登录。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：正确答案是错"
+},
+{
+id:104,
+title:"发现AVI参数设置错误，可以自行登录密码更改。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：改了要背锅"
+},
+{
+id:63,
+title:"百世威AVI定位原点时XY必须无限接近于0（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：定位原点时XY必须无限接近于0才是对的"
+},
+{
+id:64,
+title:"上料机上料时一定要注意进盘的方向和上料的高度。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：不注意玩不了的"
+},
+{
+id:65,
+title:"不论任何人员接触产品时必须佩戴手套或手指套（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：不带措施会出事的哦"
+},
+{
+id:66,
+title:"柔板漏铜,柔板损坏,柔板脏污,柔板异物这些不良AVI都可以检测（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：还算有一点点智能~"
+},
+{
+id:67,
+title:"每日FQC检测到的不良，必须放到AVI服务器里进行学习。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：还算有一点点智能~"
+},
+{
+id:68,
+title:"AVI检测到的不良，不需要复判人员挑出，流到FQC站人员挑出（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：你是想被骂的吧"
+},
+{
+id:69,
+title:"AVI测试无数据的产品，复判人员统一放到一个盘子内，重新过AVI检测。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：正确答案为A"
+},
+{
+id:70,
+title:"AVI测试无记录的产品，放入次品盘，待报废（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：交给复判整就行"
+},
+{
+id:71,
+title:"AVI替换FQC检验产品，所以复判QC不需要承担任何不良漏失（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：复判没搞清楚，连带责任"
+},
+{
+id:72,
+title:"AVI机台在生产中如果出现异响，应立刻停止，通知领班技术员到现场确认无问题后，再开始重新生产（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：不要大惊小怪的"
+},
+{
+id:73,
+title:"AVI的测试类型为AVI-FQC;（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：全称是AVI-FQC"
+},
+{
+id:74,
+title:"翻板机上下气缸未夹紧时，调节加紧 sensor位置即可恢复（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：没有解析，我也不懂"
+},
+{
+id:75,
+title:"辰岭AV复判站申请不到测试数据时，复判人员应该立刻通知技术员处理。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：玩不明白就摇人"
+},
+{
+id:76,
+title:"深视AVI复判站显示白色时，说明此穴位没有产品。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：是的，选A"
+},
+{
+id:77,
+title:"百世威AVI打开软件后，选取程序后，需要生成路径，在线打开（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：不然玩不了"
+},
+{
+id:78,
+title:"百世威AVI终端错误汇总，汇总判断的不良，不良显示为黄色（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：不良是红色哈，记住了"
+},
+{
+id:79,
+title:"AVI测试pass，FQC不需要检验（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：AVI不是终检"
+},
+{
+id:80,
+title:"机台编号用来追溯测试的机台位置（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：是的，选A"
+},
+{
+id:81,
+title:"当机台发生真空报警时，确认吸嘴吸附位置（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：是的，选A，吸嘴问题"
+},
+{
+id:82,
+title:"测试过程中，发现条码脱落，立即隔离产品，防止错码混入（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：是的，选A"
+},
+{
+id:83,
+title:"漏弯折AVI机台可以cover（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：不可以"
+},
+{
+id:84,
+title:"机台开机时，优先给设备先通电（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：不可以"
+},
+{
+id:85,
+title:"扫描机台每LOT生产完成需清零，不可超过设定值（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：不可以"
+},
+{
+id:86,
+title:"重合度相似的TSA膜，机台无法检出（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：垃圾机台，检不出来的"
+},
+{
+id:87,
+title:"AVI使用的电压为交流220V（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：220"
+},
+{
+id:88,
+title:"AVI扫描完毕上传至复检机确认当前产品的料号.批号.二维码（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：国内品没有这么智能呀"
+},
+{
+id:89,
+title:"柔板上均匀的且颜色较浅的氧化可过（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：放就完了"
+},
+{
+id:90,
+title:"柔板表面的波浪型起皱只要不严重可接受（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：放就完了"
+},
+{
+id:91,
+title:"金手指上的AOG裸眼检查可见拒收（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：裸眼能看见的别放"
+},
+{
+id:92,
+title:"冲床毛刺只要不影响组装可接受（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：裸眼能看见的别放"
+},
+{
+id:93,
+title:"胶渗透到连接器外壳里、胶渗透到连接器表面可接受收。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：正确"
+},
+{
+id:94,
+title:"对于经过UV炉后的UV胶呈液态未固化不可接受（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：黏手都"
+},
+{
+id:95,
+title:"片式元件末端翘起为元件立碑不可接受（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：立碑都不可接受"
+},
+{
+id:96,
+title:"任何程度的FS不可接受（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：虚焊都不可接受"
+},
+{
+id:97,
+title:"TSA/PSA均不可有溢胶（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：放就完了"
+},
+{
+id:98,
+title:"BTB两个引脚之间的不可移除异物可接受。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：念不通顺的一律选错"
+},
+{
+id:99,
+title:"PI补强不可有白斑（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"B",
+analysis:"解析：发白属于正常"
+},
+{
+id:100,
+title:"MIC异物只要是非金属异物并且不在MIC孔内可接受（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：放就完了"
+},
+{
+id:101,
+title:"金PAD金色差只要不影响导电功能及装配可以接受。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：放就完了"
+},
+{
+id:102,
+title:"冲床工位柔板放置不到位会造成柔板的外形尺寸错误（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：对"
+},
+{
+id:103,
+title:"AVI是检查半导体封装过程的封装质量、安装状态效果，并将不良通过显示终端输出的专业产品。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：对"
+},
+{
+id:105,
+title:"重点区域的含义为占据TOP项不良的区域需要重点检验。（判断题）",
+type:"judge",
+opts:["正确","错误"],
+ans:"A",
+analysis:"解析：对"
+},
 ];
+
 let pool = [];
 let current = 0;
 let userAnswer = {};
+let lastWrongList = []; //保存本次做错的题目，用于重做错题
 
+// 获取用户勾选的题型
+function getSelectTypes(){
+  let checks = document.querySelectorAll('.type-select-wrap input[type=checkbox]:checked');
+  let arr = [];
+  checks.forEach(cb=>arr.push(cb.value));
+  return arr;
+}
 // 随机打乱数组
 function shuffle(arr){
   let a = [...arr];
@@ -146,22 +755,52 @@ function shuffle(arr){
   return a;
 }
 
-function startExam(){
-  // 全部题目，打乱，不再截取
-  pool = shuffle(questions);
+// 重做本次错题
+function redoWrong(){
+  if(!lastWrongList || lastWrongList.length===0) return;
+  pool = shuffle(lastWrongList.map(x=>x.q));
   current = 0;
   userAnswer = {};
+  document.getElementById('startBox').style.display='none';
+  document.getElementById('resultBox').style.display='none';
+  document.getElementById('examBox').style.display='block';
+  renderQ();
+}
+
+function startExam(){
+  let selectTypes = getSelectTypes();
+  if(selectTypes.length === 0){
+    alert("请至少勾选一种刷题题型！");
+    return;
+  }
+  // 过滤题目：choice代表选择题，包含single(单选)+multi(多选)
+  pool = shuffle( questions.filter(q=>{
+    if(selectTypes.includes('choice')){
+      if(q.type === 'single' || q.type === 'multi') return true;
+    }
+    //匹配判断题、填空、简答
+    if(selectTypes.includes(q.type)) return true;
+    return false;
+  }) );
+
+  if(pool.length === 0){
+    alert("当前选择题型下没有题目，请更换题型！");
+    return;
+  }
+  current = 0;
+  userAnswer = {};
+  lastWrongList = [];
+  document.getElementById('redoWrongBtn').style.display="none";
+  document.getElementById('detailBox').style.display='none';
   document.getElementById('startBox').style.display='none';
   document.getElementById('examBox').style.display='block';
   document.getElementById('resultBox').style.display='none';
   renderQ();
 }
-
 function renderQ(){
   const q = pool[current];
   document.getElementById('qTitle').innerText = `【${current+1}/${pool.length}】${q.title}`;
   let html = '';
-  //简答题
   if(q.type === "essay"){
       html += `<div style="margin:8px 0;color:#2563eb">简答题，请交卷后查看参考答案</div>`;
       document.getElementById('optWrap').innerHTML = html;
@@ -171,10 +810,8 @@ function renderQ(){
     let label = String.fromCharCode(65+i);
     let sel = userAnswer[current]?.includes(label) ? 'active' : '';
     let optInner = '';
-    // 判断选项是对象（带图片）还是普通字符串
     if(typeof item === 'object' && item!==null){
       optInner += `${label}. ${item.text}`;
-      // 如果有图片地址就渲染img标签
       if(item.img){
         optInner += `<br><img class="opt-img" src="${item.img}" alt="${label}选项图片">`;
       }
@@ -185,7 +822,6 @@ function renderQ(){
   })
   document.getElementById('optWrap').innerHTML = html;
 }
-
 function selectOpt(idx,label,type){
   if(type==='single' || type === 'judge' || type === 'fill'){
     userAnswer[idx] = [label];
@@ -201,64 +837,108 @@ function selectOpt(idx,label,type){
   }
   renderQ();
 }
-
 function prev(){
   if(current>0) {current--;renderQ();}
 }
-
 function next(){
   if(current < pool.length-1) {current++;renderQ();}
 }
-
 function submitPaper(){
   let score = 0;
-  const perScore = 5; //每题5分
-  let errHtml = '';
-  //统计有效计分题目（排除简答）
+  let thisWrongHtml = '';
+  lastWrongList = [];
   let scoreTotalCount = 0;
-
+  pool.forEach(q=>{
+    if(q.type !== "essay"){
+      scoreTotalCount++;
+    }
+  });
+  let perScore = scoreTotalCount > 0 ? 100 / scoreTotalCount : 0;
   pool.forEach((q,i)=>{
-    //简答题不计分
     if(q.type === "essay"){
-        errHtml += `<div class="box wrong">
-        <div>${q.title}</div>
-        <div>【简答题，无自动判分】参考答案：${q.ans}</div>
-        <div class="analysis">解析：${q.analysis||'无'}</div>
-        </div>`;
+        thisWrongHtml += `<div class="wrong-item">${q.title}<br><span class="ans-user">你的答案：（简答题自行核对）</span> | <span class="ans-right">参考答案：${q.ans}</span><br><button class="btn-small" onclick="viewQuestion(${q.id})">查看原题</button></div>`;
+        lastWrongList.push({q:q,userAns:""});
         return;
     }
-    scoreTotalCount++;
-    let u = (userAnswer[i]||[]).sort().join('');
+    let uArr = userAnswer[i] || [];
+    let u = uArr.sort().join('');
     let right = q.ans;
     if(u === right){
       score += perScore;
     }else{
-      errHtml += `<div class="box wrong"><div>${q.title}</div><div>你的答案：${u||'未作答'}</div><div>正确答案：${right}</div><div class="analysis">解析：${q.analysis||'无'}</div></div>`
+      let userStr = u || "未作答";
+      thisWrongHtml += `<div class="wrong-item">${q.title}<br><span class="ans-user">你的答案：${userStr}</span> | <span class="ans-right">正确答案：${right}</span><br><button class="btn-small" onclick="viewQuestion(${q.id})">查看原题</button></div>`;
+      lastWrongList.push({q:q,userAns:u});
     }
   })
-
   document.getElementById('examBox').style.display='none';
   document.getElementById('resultBox').style.display='block';
-  const fullScore = scoreTotalCount * perScore;
-  document.getElementById('scoreText').innerText = `得分：${score} / ${fullScore} ，共${pool.length}题，每题5分`;
-
-  // 得分率>=90%合格
-  const rate = fullScore>0 ? (score / fullScore) : 0;
+  score = Math.round(score * 10) / 10; //保留1位小数
+  document.getElementById('scoreText').innerText = `得分：${score} / 100 ，共${pool.length}题，每题${perScore.toFixed(1)}分`;
+  const rate = score;
   const msgDom = document.getElementById("msgTip");
-  if(rate < 0.90){
+  if(rate < 90){
       msgDom.className = "tip-text tip-fail";
       msgDom.innerText = "不合格，还得练";
   }else{
       msgDom.className = "tip-text tip-pass";
       msgDom.innerText = "合格了，你真棒！";
   }
-
-  document.getElementById('errorList').innerHTML = errHtml || '<p style="color:green">全部答对！太棒了！</p>';
+  if(thisWrongHtml){
+    document.getElementById('wrongListHtml').innerHTML = thisWrongHtml;
+    document.getElementById('redoWrongBtn').style.display="inline-block";
+  }else{
+    document.getElementById('wrongListHtml').innerHTML = '<div style="color:#22c55e">🎉 全部答对！太棒了！</div>';
+    document.getElementById('redoWrongBtn').style.display="none";
+  }
 }
-
+function viewQuestion(qid){
+  const item = lastWrongList.find(x=>x.q.id===qid);
+  if(!item) return;
+  const q = item.q;
+  const u = (item.userAns||"").split("");
+  const ansArr = q.ans.split("");
+  let html = `<div class="detail-title">${q.title}</div>`;
+  if(q.type === "essay"){
+    html += `<div class="detail-ans">参考答案：${q.ans}</div>`;
+  }else{
+    q.opts.forEach((itemOpt,i)=>{
+      let label = String.fromCharCode(65+i);
+      let isRight = ansArr.includes(label);
+      let isUser = u.includes(label);
+      let cls = "detail-opt";
+      if(isRight) cls += " correct";
+      else if(isUser) cls += " wrong";
+      let inner = "";
+      if(typeof itemOpt === 'object' && itemOpt!==null){
+        inner += `${label}. ${itemOpt.text||""}`;
+        if(itemOpt.img) inner += `<br><img src="${itemOpt.img}" alt="${label}">`;
+      }else{
+        inner += `${label}. ${itemOpt}`;
+      }
+      html += `<div class="${cls}">${inner}</div>`;
+    });
+    html += `<div class="detail-ans"><span class="ans-user">你的答案：${item.userAns||"未作答"}</span> ｜ <span class="ans-right">正确答案：${q.ans}</span></div>`;
+  }
+  if(q.analysis){
+    html += `<div class="detail-analysis">解析：${q.analysis}</div>`;
+  }
+  document.getElementById('detailContent').innerHTML = html;
+  document.getElementById('resultBox').style.display='none';
+  document.getElementById('detailBox').style.display='block';
+  window.scrollTo(0,0);
+}
+function backToResult(){
+  document.getElementById('detailBox').style.display='none';
+  document.getElementById('resultBox').style.display='block';
+  window.scrollTo(0,0);
+}
 function resetAll(){
   document.getElementById('startBox').style.display='block';
   document.getElementById('resultBox').style.display='none';
+  document.getElementById('detailBox').style.display='none';
+  document.getElementById('redoWrongBtn').style.display="none";
+  lastWrongList = [];
 }
 </script>
 </body>
